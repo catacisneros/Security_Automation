@@ -1,0 +1,37 @@
+# Sample Indicators of Compromise (IOCs) for testing
+# This file contains various types of IOCs that can be checked against VirusTotal and Shodan APIs
+
+# IP Addresses
+192.168.1.100
+10.0.0.50
+172.16.0.25
+
+# Domains
+example.com
+malicious-domain.net
+suspicious-site.org
+
+# URLs
+https://example.com/suspicious-file.exe
+http://malicious-domain.net/payload.php
+https://suspicious-site.org/download/malware.zip
+
+# File Hashes (MD5)
+d41d8cd98f00b204e9800998ecf8427e
+e99a18c428cb38d5f260853678922e03
+a94a8fe5ccb19ba61c4c0873d391e987
+
+# File Hashes (SHA1)
+da39a3ee5e6b4b0d3255bfef95601890afd80709
+a94a8fe5ccb19ba61c4c0873d391e987982fbbd3
+7c4a8d09ca3762af61e59520943dc26494f8941b
+
+# File Hashes (SHA256)
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+a94a8fe5ccb19ba61c4c0873d391e987982fbbd3b6b8b3d6b8b3d6b8b3d6b8b3
+7c4a8d09ca3762af61e59520943dc26494f8941b7c4a8d09ca3762af61e595209
+
+# Email Addresses
+suspicious@malicious-domain.net
+phishing@example.com
+malware@test.org

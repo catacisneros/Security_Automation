@@ -1,0 +1,107 @@
+# Security Automation Scripts Configuration
+# Copy this file to config.yaml and update with your settings
+
+# API Configuration
+apis:
+  virustotal:
+    api_key: "YOUR_VIRUSTOTAL_API_KEY_HERE"
+    rate_limit: 4  # requests per minute
+    batch_size: 4
+    timeout: 30
+    max_retries: 3
+  
+  shodan:
+    api_key: "YOUR_SHODAN_API_KEY_HERE"
+    rate_limit: 1  # requests per second
+    max_results: 100
+    timeout: 30
+    max_retries: 3
+
+# Log Analysis Configuration
+log_analysis:
+  # Security pattern thresholds
+  thresholds:
+    failed_logins_per_hour: 5
+    failed_logins_per_ip: 3
+    suspicious_ips_per_hour: 10
+    error_rate_threshold: 0.1  # 10%
+  
+  # Time windows for analysis (in hours)
+  time_windows:
+    short_term: 1
+    medium_term: 6
+    long_term: 24
+  
+  # Output formats
+  output_formats: ["json", "csv", "html"]
+  
+  # Visualization settings
+  visualization:
+    enabled: true
+    format: "png"
+    dpi: 300
+    style: "seaborn-v0_8"
+
+# File Paths
+paths:
+  output_dir: "./output"
+  log_dir: "./logs"
+  temp_dir: "./temp"
+  
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "security_automation.log"
+  max_size: "10MB"
+  backup_count: 5
+
+# Security Settings
+security:
+  # IP ranges to exclude from analysis (internal networks)
+  excluded_ips:
+    - "192.168.0.0/16"
+    - "10.0.0.0/8"
+    - "172.16.0.0/12"
+    - "127.0.0.0/8"
+  
+  # Domains to exclude from analysis
+  excluded_domains:
+    - "localhost"
+    - "internal.company.com"
+    - "*.local"
+  
+  # File types to exclude from hash analysis
+  excluded_file_types:
+    - ".txt"
+    - ".log"
+    - ".md"
+    - ".yml"
+    - ".yaml"
+
+# Notification Settings
+notifications:
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    username: "your-email@gmail.com"
+    password: "your-app-password"
+    recipients: ["admin@company.com"]
+  
+  slack:
+    enabled: false
+    webhook_url: "YOUR_SLACK_WEBHOOK_URL"
+    channel: "#security-alerts"
+  
+  teams:
+    enabled: false
+    webhook_url: "YOUR_TEAMS_WEBHOOK_URL"
+
+# Performance Settings
+performance:
+  max_concurrent_requests: 5
+  request_timeout: 30
+  cache_enabled: true
+  cache_ttl: 3600  # 1 hour
+  max_file_size: "100MB"

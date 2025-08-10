@@ -1,0 +1,18 @@
+# API Keys - Replace with your actual keys
+VIRUSTOTAL_API_KEY=your_virustotal_api_key_here
+SHODAN_API_KEY=your_shodan_api_key_here
+
+# Configuration
+LOG_LEVEL=INFO
+MAX_RETRIES=3
+REQUEST_TIMEOUT=30
+OUTPUT_DIR=./output
+LOG_DIR=./logs
+
+# VirusTotal Settings
+VT_RATE_LIMIT=4  # requests per minute
+VT_BATCH_SIZE=4
+
+# Shodan Settings
+SHODAN_RATE_LIMIT=1  # requests per second
+SHODAN_MAX_RESULTS=100
